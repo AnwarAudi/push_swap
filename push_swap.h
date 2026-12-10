@@ -1,0 +1,80 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 16:39:17 by aaudi             #+#    #+#             */
+/*   Updated: 2026/12/09 19:01:36 by aaudi            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include "libft/libft.h"
+# include <limits.h>
+# include <stdlib.h>
+# include <unistd.h>
+
+typedef struct s_node
+{
+	int				value;
+	int				index;
+	struct s_node	*next;
+}					t_node;
+
+typedef enum e_strat
+{
+	ADAPTIVE,
+	SIMPLE,
+	MEDIUM,
+	COMPLEX
+}					t_strat;
+
+typedef struct s_alissa
+{
+	int				is_bench;
+	int				pa;
+	int				pb;
+	int				sa;
+	int				sb;
+	int				ss;
+	int				ra;
+	int				rb;
+	int				rr;
+	int				rra;
+	int				rrb;
+	int				rrr;
+	t_strat				strategy;
+}					t_alissa;
+// parce utils
+int					is_number(char *s);
+int					to_int(char *s, int *out);
+int					add_back(t_node **stack, int value);
+void				free_stack(t_node **stack);
+void				free_split(char **words);
+int					parse_arg(t_node **a, char *arg);
+int					has_duplicate(t_node *a);
+void				error_exit(t_node **a);
+// moves
+void				do_swap(t_node **stack);
+void				do_push(t_node **from, t_node **to);
+void				do_rotate(t_node **stack);
+void				do_rev_rotate(t_node **stack);
+
+// the 11 operations
+void				sa(t_node **a);
+void				sb(t_node **b);
+void				ss(t_node **a, t_node **b);
+void				pa(t_node **a, t_node **b);
+void				pb(t_node **a, t_node **b);
+void				ra(t_node **a);
+void				rb(t_node **b);
+void				rr(t_node **a, t_node **b);
+void				rra(t_node **a);
+void				rrb(t_node **b);
+void				rrr(t_node **a, t_node **b);
+
+#endif
