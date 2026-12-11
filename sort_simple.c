@@ -6,7 +6,7 @@
 /*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:17:30 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/11 15:56:19 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/11 18:24:29 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,25 +15,25 @@
 static int	minimum(t_node *a)
 {
 	int	min;
-	int	pos;
-	int	min_pos;
+	int	maybe;
+	int	index;
 
 	if (!a)
 		return (0);
-	min_pos = 0;
-	pos = 0;
+	index = 0;
+	maybe = 0;
 	min = a->value;
 	while (a)
 	{
 		if (a->value < min)
 		{
 			min = a->value;
-			min_pos = pos;
+			index = maybe;
 		}
 		a = a->next;
-		pos++;
+		maybe++;
 	}
-	return (min_pos);
+	return (index);
 }
 
 static int	node_counter(t_node *stack1)
