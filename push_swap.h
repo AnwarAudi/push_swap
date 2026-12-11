@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
+/*   By: azahran <azahran@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:39:17 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/09 19:01:36 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/11 13:04:44 by azahran          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,16 +63,17 @@ void				do_swap(t_node **stack);
 void				do_push(t_node **from, t_node **to);
 void				do_rotate(t_node **stack);
 void				do_rev_rotate(t_node **stack);
+void				init_alissa(t_alissa *alissa);
 
 // the 11 operations
 void				sa(t_node **a);
 void				sb(t_node **b);
 void				ss(t_node **a, t_node **b);
-void				pa(t_node **a, t_node **b);
-void				pb(t_node **a, t_node **b);
-void				ra(t_node **a);
-void				rb(t_node **b);
-void				rr(t_node **a, t_node **b);
+void				pa(t_node **a, t_node **b, t_alissa *alissa);
+void				pb(t_node **a, t_node **b, t_alissa *alissa);
+void				ra(t_node **a, t_alissa *alissa);
+void				rb(t_node **b, t_alissa *alissa);
+void				rr(t_node **a, t_node **b, t_alissa *alissa);
 void				rra(t_node **a);
 void				rrb(t_node **b);
 void				rrr(t_node **a, t_node **b);
