@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: azahran <azahran@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:39:17 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/11 13:04:44 by azahran          ###   ########.fr       */
+/*   Updated: 2026/12/11 15:12:18 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ typedef struct s_alissa
 	int				rra;
 	int				rrb;
 	int				rrr;
-	t_strat				strategy;
+	t_strat			strategy;
 }					t_alissa;
 // parce utils
 int					is_number(char *s);
@@ -66,7 +66,7 @@ void				do_rev_rotate(t_node **stack);
 void				init_alissa(t_alissa *alissa);
 
 // the 11 operations
-void				sa(t_node **a);
+void				sa(t_node **a, t_alissa *alissa);
 void				sb(t_node **b);
 void				ss(t_node **a, t_node **b);
 void				pa(t_node **a, t_node **b, t_alissa *alissa);
@@ -74,7 +74,7 @@ void				pb(t_node **a, t_node **b, t_alissa *alissa);
 void				ra(t_node **a, t_alissa *alissa);
 void				rb(t_node **b, t_alissa *alissa);
 void				rr(t_node **a, t_node **b, t_alissa *alissa);
-void				rra(t_node **a);
+void				rra(t_node **a, t_alissa *alissa);
 void				rrb(t_node **b);
 void				rrr(t_node **a, t_node **b);
 
