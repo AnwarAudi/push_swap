@@ -6,7 +6,7 @@
 /*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:17:30 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/11 15:27:28 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/11 15:56:19 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,25 +15,25 @@
 static int	minimum(t_node *a)
 {
 	int	min;
-	int	maybe;
-	int	index;
+	int	pos;
+	int	min_pos;
 
 	if (!a)
 		return (0);
-	index = 0;
-	maybe = 0;
+	min_pos = 0;
+	pos = 0;
 	min = a->value;
 	while (a)
 	{
 		if (a->value < min)
 		{
 			min = a->value;
-			index = maybe;
+			min_pos = pos;
 		}
 		a = a->next;
-		maybe++;
+		pos++;
 	}
-	return (index);
+	return (min_pos);
 }
 
 static int	node_counter(t_node *stack1)
@@ -59,47 +59,51 @@ void	case_of_3(t_node **a, t_alissa *alissa)
 		rra(a, alissa);
 	if ((*a)->value > (*a)->next->value)
 		sa(a, alissa);
-	return ;
 }
 
-void	selection_sort(t_node **a, t_node **b, t_alissa *alissa)
+static void	bring_min_to_top(t_node **a, int size, t_alissa *alissa)
 {
-	
+	int	min;
+
+	min = minimum(*a);
+	if (min <= (size / 2))
+	{
+		while (min > 0)
+		{
+			ra(a, alissa);
+			min--;
+		}
+	}
+	else
+	{
+		while (min < size)
+		{
+			rra(a, alissa);
+			min++;
+		}
+	}
 }
 
 void	selection(t_node **a, t_node **b, t_alissa *alissa)
 {
-	int	min;
 	int	size;
 
 	size = node_counter(*a);
-	if (size == 3)
+	if (size < 2)
+		return ;
+	if (size == 2)
 	{
-		case_of_3(a, alissa);
+		if ((*a)->value > (*a)->next->value)
+			sa(a, alissa);
 		return ;
 	}
-	while (*a)
+	while (size > 3)
 	{
-		min = minimum(*a);
-		if (min <= (size / 2))
-		{
-			while (min > 0)
-			{
-				ra(a, alissa);
-				min--;
-			}
-		}
-		if (min > (size / 2))
-		{	while (min < size)
-			{
-				rra(a, alissa);
-				min++;
-			}
-		}
+		bring_min_to_top(a, size, alissa);
 		pb(a, b, alissa);
 		size--;
 	}
+	case_of_3(a, alissa);
 	while (*b)
 		pa(a, b, alissa);
-	return ;
 }

@@ -67,15 +67,19 @@ void				init_alissa(t_alissa *alissa);
 
 // the 11 operations
 void				sa(t_node **a, t_alissa *alissa);
-void				sb(t_node **b);
-void				ss(t_node **a, t_node **b);
+void				sb(t_node **b, t_alissa *alissa);
+void				ss(t_node **a, t_node **b, t_alissa *alissa);
 void				pa(t_node **a, t_node **b, t_alissa *alissa);
 void				pb(t_node **a, t_node **b, t_alissa *alissa);
 void				ra(t_node **a, t_alissa *alissa);
 void				rb(t_node **b, t_alissa *alissa);
 void				rr(t_node **a, t_node **b, t_alissa *alissa);
 void				rra(t_node **a, t_alissa *alissa);
-void				rrb(t_node **b);
-void				rrr(t_node **a, t_node **b);
+void				rrb(t_node **b, t_alissa *alissa);
+void				rrr(t_node **a, t_node **b, t_alissa *alissa);
+
+// sorting
+void				case_of_3(t_node **a, t_alissa *alissa);
+void				selection(t_node **a, t_node **b, t_alissa *alissa);
 
 #endif
