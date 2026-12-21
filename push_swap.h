@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
+/*   By: azahran <azahran@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:39:17 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/11 15:12:18 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/21 20:08:28 by azahran          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,13 @@ typedef struct s_node
 	int				index;
 	struct s_node	*next;
 }					t_node;
+
+typedef struct s_chunk
+{
+	int	min;
+	int	max;
+	int	size;
+}	t_chunk;
 
 typedef enum e_strat
 {
@@ -80,6 +87,7 @@ void				rrr(t_node **a, t_node **b, t_alissa *alissa);
 
 // sorting
 void				case_of_3(t_node **a, t_alissa *alissa);
+void				bring_max_to_top(t_node **a, int order_index, int size, t_alissa *alissa);
 void				selection(t_node **a, t_node **b, t_alissa *alissa);
 
 #endif

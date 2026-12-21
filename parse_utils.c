@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
+/*   By: azahran <azahran@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:45:09 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/04 18:17:35 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/21 15:37:33 by azahran          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ int	add_back(t_node **stack, int value)
 	if (!new)
 		return (0);
 	new->value = value;
-	new->index = 0;
+	new->index = -1;
 	new->next = NULL;
 	if (!*stack)
 	{
