@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: azahran <azahran@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:17:30 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/21 19:39:22 by azahran          ###   ########.fr       */
+/*   Updated: 2026/12/22 00:53:36 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,19 +34,6 @@ static int	minimum(t_node *a)
 		maybe++;
 	}
 	return (index);
-}
-
-static int	node_counter(t_node *stack1)
-{
-	int	count;
-
-	count = 0;
-	while (stack1)
-	{
-		count++;
-		stack1 = stack1->next;
-	}
-	return (count);
 }
 
 void	case_of_3(t_node **a, t_alissa *alissa)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: azahran <azahran@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:39:17 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/21 20:08:28 by azahran          ###   ########.fr       */
+/*   Updated: 2026/12/22 00:51:02 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,10 @@ typedef struct s_node
 
 typedef struct s_chunk
 {
-	int	min;
-	int	max;
-	int	size;
-}	t_chunk;
+	int				min;
+	int				max;
+	int				size;
+}					t_chunk;
 
 typedef enum e_strat
 {
@@ -56,23 +56,29 @@ typedef struct s_alissa
 	int				rrr;
 	t_strat			strategy;
 }					t_alissa;
-// parce utils
+
+/* parsing (parse.c, parse_utils.c) */
+int					parse_arg(t_node **a, char *arg);
+int					has_duplicate(t_node *a);
 int					is_number(char *s);
 int					to_int(char *s, int *out);
 int					add_back(t_node **stack, int value);
+
+/* cleanup and errors */
 void				free_stack(t_node **stack);
 void				free_split(char **words);
-int					parse_arg(t_node **a, char *arg);
-int					has_duplicate(t_node *a);
 void				error_exit(t_node **a);
-// moves
+
+/* benchmark counters */
+void				init_alissa(t_alissa *alissa);
+
+/* raw stack moves */
 void				do_swap(t_node **stack);
 void				do_push(t_node **from, t_node **to);
 void				do_rotate(t_node **stack);
 void				do_rev_rotate(t_node **stack);
-void				init_alissa(t_alissa *alissa);
 
-// the 11 operations
+/* the 11 operations */
 void				sa(t_node **a, t_alissa *alissa);
 void				sb(t_node **b, t_alissa *alissa);
 void				ss(t_node **a, t_node **b, t_alissa *alissa);
@@ -85,9 +91,18 @@ void				rra(t_node **a, t_alissa *alissa);
 void				rrb(t_node **b, t_alissa *alissa);
 void				rrr(t_node **a, t_node **b, t_alissa *alissa);
 
-// sorting
+/* sorting utils */
+int					node_counter(t_node *stack1);
+int					find_pos(t_node *b, int rank);
+int					ft_sqrt(int n);
+void				index_stack(t_node *stack_a);
+void				bring_max_to_top(t_node **b, int rank, int size,
+						t_alissa *alissa);
+
+/* sorting algorithms */
 void				case_of_3(t_node **a, t_alissa *alissa);
-void				bring_max_to_top(t_node **a, int order_index, int size, t_alissa *alissa);
 void				selection(t_node **a, t_node **b, t_alissa *alissa);
+void				sort_medium(t_node **stack_a, t_node **stack_b,
+						t_alissa *alissa);
 
 #endif
