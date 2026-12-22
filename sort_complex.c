@@ -6,7 +6,7 @@
 /*   By: azahran <azahran@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:13:07 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/22 17:25:46 by azahran          ###   ########.fr       */
+/*   Updated: 2026/12/22 17:56:45 by azahran          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,30 @@ int pass_count(int max)
     return (is_max);
 }
 
-void sort_complex(t_node *stack_a, t_node *stack_b, t_alissa *alissa)
+void sort_complex(t_node **stack_a, t_node **stack_b, t_alissa *alissa)
 {
     int size;
-
-    index_stack(stack_a);
-    size = node_counter(stack_a);
+    int sig;
+    int i;
+    int j;
     
+    i = 0;
+    index_stack(*stack_a);
+    size = node_counter(*stack_a);
+    sig = pass_count(size -1);
+    while(i < sig)
+    {
+        j = 0;
+        while(j < size)
+        {
+            if ((((*stack_a)->index >> j) & 1) == 1)
+                ra(stack_a, alissa);
+            else
+                pb(stack_a, stack_b, alissa);
+            j++;
+        }
+        while(*stack_b != NULL)
+            pa(stack_a, stack_b, alissa);
+        i++;
+    }
 }
