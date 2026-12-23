@@ -6,7 +6,7 @@
 /*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 17:53:04 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/04 18:24:29 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/23 15:40:24 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,12 +55,12 @@ char	*ft_strtrim(char const *s1, char const *set)
 	return (str);
 }
 
-int	main(void)
-{
-	char	*s1;
-	char	*set;
+// int	main(void)
+// {
+// 	char	*s1;
+// 	char	*set;
 
-	s1 = "lilakhalilak";
-	set = "ali";
-	printf("%s", ft_strtrim(s1, set));
-}
+// 	s1 = "lilakhalilak";
+// 	set = "ali";
+// 	printf("%s", ft_strtrim(s1, set));
+// }
