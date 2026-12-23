@@ -6,7 +6,7 @@
 /*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:17:30 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/22 00:53:36 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/23 15:27:28 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ static void	bring_min_to_top(t_node **a, int size, t_alissa *alissa)
 	}
 }
 
-void	selection(t_node **a, t_node **b, t_alissa *alissa)
+void	sort_simple(t_node **a, t_node **b, t_alissa *alissa)
 {
 	int	size;
 
