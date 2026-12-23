@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: azahran <azahran@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 18:13:07 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/22 17:56:45 by azahran          ###   ########.fr       */
+/*   Updated: 2026/12/22 18:31:19 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int pass_count(int max)
+static int pass_count(int max)
 {
     int i;
     int is_max;
@@ -44,7 +44,7 @@ void sort_complex(t_node **stack_a, t_node **stack_b, t_alissa *alissa)
         j = 0;
         while(j < size)
         {
-            if ((((*stack_a)->index >> j) & 1) == 1)
+            if ((((*stack_a)->index >> i) & 1) == 1)
                 ra(stack_a, alissa);
             else
                 pb(stack_a, stack_b, alissa);

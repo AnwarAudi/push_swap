@@ -6,7 +6,7 @@
 /*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:39:17 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/22 00:51:02 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/22 18:21:08 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,8 @@ void				bring_max_to_top(t_node **b, int rank, int size,
 void				case_of_3(t_node **a, t_alissa *alissa);
 void				selection(t_node **a, t_node **b, t_alissa *alissa);
 void				sort_medium(t_node **stack_a, t_node **stack_b,
+						t_alissa *alissa);
+void				sort_complex(t_node **stack_a, t_node **stack_b,
 						t_alissa *alissa);
 
 #endif

@@ -21,7 +21,7 @@ int	main(int argc, char **argv)
 	}
 	if (has_duplicate(a))
 		error_exit(&a);
-	sort_medium(&a, &b, &alissa);
+	sort_complex(&a, &b, &alissa);
 	cur = a;
 	while (cur)
 	{
