@@ -1,0 +1,31 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_flags.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/23 14:24:48 by aaudi             #+#    #+#             */
+/*   Updated: 2026/12/23 14:34:58 by aaudi            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+int	set_flags(char *arg, t_alissa *alissa)
+{
+	if (ft_strncmp(arg, "--simple", 9) == 0)
+		alissa->strategy = SIMPLE;
+	else if (ft_strncmp(arg, "--medium", 9) == 0)
+		alissa->strategy = MEDIUM;
+	else if (ft_strncmp(arg, "--complex", 10) == 0)
+        alissa->strategy = COMPLEX;
+    else if (ft_strncmp(arg, "--adaptive", 11) == 0)
+        alissa->strategy = ADAPTIVE;
+    else if (ft_strncmp(arg, "--bench", 8) == 0)
+        alissa->is_bench = 1;
+    else
+        return (0);
+    return (1);
+}
+
