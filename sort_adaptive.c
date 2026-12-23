@@ -41,9 +41,9 @@ double	compute_disorder(t_node *stack_a)
 
 void	sort_adaptive(t_node **stack_a, t_node **stack_b, t_alissa *alissa)
 {
-    int disorder;
-    
-    disorder = compute_disorder(*stack_a);
+	double	disorder;
+
+	disorder = compute_disorder(*stack_a);
 	if (disorder < 0.2)
 		sort_simple(stack_a, stack_b, alissa);
 	else if (0.2 <= disorder && disorder < 0.5)

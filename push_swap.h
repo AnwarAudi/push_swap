@@ -106,5 +106,9 @@ void				sort_medium(t_node **stack_a, t_node **stack_b,
 						t_alissa *alissa);
 void				sort_complex(t_node **stack_a, t_node **stack_b,
 						t_alissa *alissa);
+double				compute_disorder(t_node *stack_a);
+void				sort_adaptive(t_node **stack_a, t_node **stack_b,
+						t_alissa *alissa);
+void				run_strategy(t_node **a, t_node **b, t_alissa *alissa);
 
 #endif
