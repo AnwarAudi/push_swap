@@ -6,7 +6,7 @@
 /*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 14:55:17 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/23 15:44:24 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/23 15:52:31 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	sort_adaptive(t_node **stack_a, t_node **stack_b, t_alissa *alissa)
 	disorder = compute_disorder(*stack_a);
 	if (disorder < 0.2)
 		sort_simple(stack_a, stack_b, alissa);
-	else if (disorder >= 0.2 && disorder < 0.5)
+	else if (disorder < 0.5 || node_counter(*stack_a) <= 500)
 		sort_medium(stack_a, stack_b, alissa);
 	else
 		sort_complex(stack_a, stack_b, alissa);

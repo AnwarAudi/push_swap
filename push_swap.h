@@ -6,7 +6,7 @@
 /*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:39:17 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/23 15:27:38 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/23 15:49:59 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,5 +110,6 @@ double				compute_disorder(t_node *stack_a);
 void				sort_adaptive(t_node **stack_a, t_node **stack_b,
 						t_alissa *alissa);
 void				run_strategy(t_node **a, t_node **b, t_alissa *alissa);
+int					set_flags(char *arg, t_alissa *alissa);
 
 #endif
