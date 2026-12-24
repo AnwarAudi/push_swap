@@ -6,7 +6,7 @@
 /*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 21:25:04 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/24 22:55:02 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/24 23:46:16 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	main(int argc, char **argv)
 	if (disorder > 0)
 		run_strategy(&a, &b, &alissa);
 	if (alissa.is_bench)
-		bench(a, &alissa, disorder);
+		bench(&alissa, disorder);
 	free_stack(&a);
 	return (0);
 }
