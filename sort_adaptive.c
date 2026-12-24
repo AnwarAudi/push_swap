@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_adaptive.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
+/*   By: azahran <azahran@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 14:55:17 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/23 15:52:31 by aaudi            ###   ########.fr       */
+/*   Updated: 2026/12/24 14:02:37 by azahran          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,26 +17,26 @@ double	compute_disorder(t_node *stack_a)
 	t_node	*cur;
 	t_node	*other;
 	double	mistakes;
-	double	pairs_nb;
+	double	total_pairs;
 
 	cur = stack_a;
 	mistakes = 0;
-	pairs_nb = 0;
+	total_pairs = 0;
 	while (cur)
 	{
 		other = cur->next;
 		while (other)
 		{
-			pairs_nb++;
+			total_pairs++;
 			if (cur->value > other->value)
 				mistakes++;
 			other = other->next;
 		}
 		cur = cur->next;
 	}
-	if (pairs_nb == 0)
+	if (total_pairs == 0)
 		return (0);
-	return (mistakes / pairs_nb);
+	return (mistakes / total_pairs);
 }
 
 void	sort_adaptive(t_node **stack_a, t_node **stack_b, t_alissa *alissa)
