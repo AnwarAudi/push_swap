@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: azahran <azahran@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 17:52:33 by azahran           #+#    #+#             */
-/*   Updated: 2026/12/24 19:15:47 by azahran          ###   ########.fr       */
+/*   Updated: 2026/12/24 21:29:33 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	bench(t_node *stack_a, t_alissa *alissa, int disorder)
+void	bench(t_node *stack_a, t_alissa *alissa, double disorder)
 {
 	int	total;
 

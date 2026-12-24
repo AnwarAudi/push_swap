@@ -1,25 +1,14 @@
-//
-	/* ************************************************************************** */
-//
-	/*                                                                            */
-//
-	/*                                                        :::      ::::::::   */
-//
-	/*   main.c                                             :+:      :+:    :+:   */
-// /*                                                    +:+ +:+        
-	+:+     */
-// /*   By: azahran <azahran@student.42.fr>            +#+  +:+      
-	+#+        */
-// /*                                                +#+#+#+#+#+  
-	+#+           */
-//
-	/*   Created: 2026/12/04 17:51:59 by aaudi             #+#    #+#             */
-//
-	/*   Updated: 2026/12/11 13:00:59 by azahran          ###   ########.fr       */
-//
-	/*                                                                            */
-//
-	/* ************************************************************************** */
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/24 21:25:04 by aaudi             #+#    #+#             */
+/*   Updated: 2026/12/24 21:25:08 by aaudi            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "push_swap.h"
 
@@ -54,14 +43,15 @@ int	main(int argc, char **argv)
 	i = 1;
 	while (i < argc)
 	{
-		if (!parse_arg(&a, argv[i]) && set_flags(argv[i], &alissa))
+		if (!parse_arg(&a, argv[i]) && !set_flags(argv[i], &alissa))
 			error_exit(&a);
 		i++;
 	}
 	if (has_duplicate(a))
 		error_exit(&a);
 	disorder = compute_disorder(a);
-	run_strategy(&a, &b, &alissa);
+	if (disorder > 0)
+		run_strategy(&a, &b, &alissa);
 	if (alissa.is_bench)
 		bench(a, &alissa, disorder);
 	free_stack(&a);

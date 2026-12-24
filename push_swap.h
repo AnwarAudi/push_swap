@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: azahran <azahran@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aaudi <aaudi@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:39:17 by aaudi             #+#    #+#             */
-/*   Updated: 2026/12/24 19:32:59 by azahran          ###   ########.fr       */
+/*   Updated: 2026/12/24 22:08:06 by aaudi            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,7 @@ void				sort_adaptive(t_node **stack_a, t_node **stack_b,
 void				run_strategy(t_node **a, t_node **b, t_alissa *alissa);
 int					set_flags(char *arg, t_alissa *alissa);
 void				run_strategy(t_node **a, t_node **b, t_alissa *alissa);
-void				bench(t_node *stack_a, t_alissa *alissa, int disorder);
+void				bench(t_node *stack_a, t_alissa *alissa, double disorder);
 void				strategy_type(t_node *stack_a, t_alissa *alissa);
 void				put_count(char *txt, int n);
 void				print_ops(t_alissa *alissa);
